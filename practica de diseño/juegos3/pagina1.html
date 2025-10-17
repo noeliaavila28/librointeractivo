@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Inicio de la aventura</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Imagen superior -->
+    <img src="imagenes/relojroto.jpg" alt="reloj roto" class="top-image" width="150px">
+
+    <!-- Texto dinámico de la historia -->
+    <p id="storyText"></p>
+
+    <!-- Botones de decisión -->
+    <div class="buttons">
+      <a href="pagina4.html" class="btn">reparar el reloj</a>
+      <a href="pagina3.html" class="btn">usar el reloj roto</a>
+    </div>
+  </div>
+
+  <script>
+    // Obtener los parámetros de la URL
+    const params = new URLSearchParams(window.location.search);
+
+    // Capturamos nombre y país (el género lo podrías usar después si quieres)
+    const name = params.get("name") || "vi";
+    const country = params.get("country") || "un lugar especial";
+
+    // Personalizar el texto de la historia
+    const storyText = document.getElementById("storyText");
+    storyText.innerHTML = `
+      Hola ${name} . Imagina que estas en un bosque oscuro y que encuentras un reloj  ${country}.  
+      al verlo se te hace extraño por que nunca viste uno igual ${country}, y te da curiosidad
+      ¿Qué decides?
+    `;
+  </script>
+</body>
+</html>

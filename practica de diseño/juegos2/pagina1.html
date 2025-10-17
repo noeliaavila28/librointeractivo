@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Inicio de la aventura</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Imagen superior -->
+    <img src="imagenes/entradacallejon.jpg" alt="Callejón de Santa Teresa" class="top-image">
+
+    <!-- Texto dinámico de la historia -->
+    <p id="storyText"></p>
+
+    <!-- Botones de decisión -->
+    <div class="buttons">
+      <a href="pagina4.html" class="btn">Pasar por el callejón</a>
+      <a href="pagina3.html" class="btn">Dar la vuelta y evitarlo</a>
+    </div>
+  </div>
+
+  <script>
+    // Obtener los parámetros de la URL
+    const params = new URLSearchParams(window.location.search);
+
+    // Capturamos nombre y país (el género lo podrías usar después si quieres)
+    const name = params.get("name") || "vi";
+    const country = params.get("country") || "un lugar especial";
+
+    // Personalizar el texto de la historia
+    const storyText = document.getElementById("storyText");
+    storyText.innerHTML = `
+      Hola ${name} . Imagina que fuiste a la casa de un amigo, con el y un grupo de amigos estabas planeando 
+      tu viaje soñado hacia ${country}.  
+      Al retorno a tu casa se te hizo tarde y prefieres ahorrar para ese viaje soñado con tus
+       amigos a ${country}, e irte a pie y no tomar taxi. 
+       En el retorno a tu casa tienes un atajo al pasar por el callejón de Santa Teresa en Sucre Bolivia,
+        al llegar al inicio del callejón
+      ¿Qué decides?
+    `;
+  </script>
+</body>
+</html>
